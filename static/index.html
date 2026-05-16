@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会议室预订管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>会议室预订管理系统</h1>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="calendar">日历视图</button>
+                <button class="tab-btn" data-tab="booking">预订管理</button>
+                <button class="tab-btn" data-tab="rooms">会议室</button>
+                <button class="tab-btn" data-tab="stats">使用统计</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="calendar-tab" class="tab-content active">
+                <div class="calendar-controls">
+                    <button id="prev-week">&lt; 上周</button>
+                    <span id="week-display"></span>
+                    <button id="next-week">下周 &gt;</button>
+                    <button id="today-btn">今天</button>
+                </div>
+                <div class="calendar-container">
+                    <div class="time-axis">
+                        <div class="room-header"></div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+            </div>
+
+            <div id="booking-tab" class="tab-content">
+                <div class="booking-section">
+                    <h2>新建预订</h2>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label>会议室</label>
+                            <select id="room-select" required></select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>日期</label>
+                                <input type="date" id="booking-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>开始时间</label>
+                                <select id="start-time" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>结束时间</label>
+                                <select id="end-time" required></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>重复</label>
+                            <select id="recurring">
+                                <option value="none">不重复</option>
+                                <option value="weekly">每周</option>
+                                <option value="biweekly">每两周</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>会议主题</label>
+                            <input type="text" id="topic" placeholder="请输入会议主题" required>
+                        </div>
+                        <div class="form-group">
+                            <label>参与人（用逗号分隔）</label>
+                            <input type="text" id="attendees" placeholder="张三, 李四, 王五" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="check-conflict-btn">检查冲突</button>
+                            <button type="submit">提交预订</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bookings-list">
+                    <h2>我的预订</h2>
+                    <div id="bookings-list-container"></div>
+                </div>
+            </div>
+
+            <div id="rooms-tab" class="tab-content">
+                <div class="rooms-list" id="rooms-list"></div>
+            </div>
+
+            <div id="stats-tab" class="tab-content">
+                <div class="stats-container" id="stats-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>预订详情</h3>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button id="cancel-single-btn">取消本次</button>
+                <button id="cancel-all-btn" style="display:none;">取消全部</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "name": "大会议室A",
+      "location": "3楼东侧",
+      "capacity": 20,
+      "equipment": [
+        "投影仪",
+        "白板",
+        "视频会议"
+      ],
+      "maintenance": []
+    },
+    {
+      "id": 2,
+      "name": "中会议室B",
+      "location": "3楼西侧",
+      "capacity": 10,
+      "equipment": [
+        "投影仪",
+        "白板"
+      ],
+      "maintenance": []
+    },
+    {
+      "id": 3,
+      "name": "小会议室C",
+      "location": "2楼",
+      "capacity": 6,
+      "equipment": [
+        "白板"
+      ],
+      "maintenance": []
+    }
+  ],
+  "bookings": [
+    {
+      "room_id": 1,
+      "date": "2025-05-19",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "recurring": "none",
+      "topic": "团队周会",
+      "attendees": [
+        "张三",
+        "李四",
+        "王五"
+      ],
+      "id": 1778924076556,
+      "cancelled": false,
+      "reminded": false
+    }
+  ]
+}
